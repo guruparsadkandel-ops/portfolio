@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Ganesh</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            font-family: Arial;
+            padding: 80px;
+        }
+        h1 { color: white; }
+        h2 {
+            color: orange;
+            background-color: red;
+            padding: 40px;
+        }
+        p { color: pink; font-size: 18px; }
+        nav { background-color: orange; padding: 15px; }
+        nav a { color: white; margin: 10px; text-decoration: none; font-size: 18px; }
+    </style>
+</head>
+<body>
+   <button onclick="showMessage()">Wanna date?</button>
+    <nav>
+       <a href="#">Home</a>
+       <a href="#">About</a>
+       <a href="#">Skills</a>
+       <a href="#">Contact</a>
+    </nav>
+   <p id="message">This text will change!</p>
+   <button onclick="changeText()">Change Text</button>
+    <h1>Hi I am Ganesh 👋</h1>
+    <p>Copenhagen, Denmark 🇩🇰</p>
+    <h2>About Me</h2>
+    <p>I am learning web development</p>
+    <h2>My Skills</h2>
+    <p>HTML - Learning</p>
+    <p>CSS - Learning</p>
+    <h2>My Goals</h2>
+    <p>Get my first freelance job in 6 months</p>
+    <button onclick="changeColor()">Change Theme</button>
+<script>
+   function showMessage() {
+    let answer = prompt("Wanna date?");
+    if (answer == "ho") {
+        alert("sidechicks bana natw 😂");
+    } else if (answer == "haina") {
+        alert("friend with benefit!");
+    } else {
+        alert("may be close friends");
+    }
+   }
+
+   function changeText() {
+    let element = document.getElementById("message");
+    if (element.innerHTML == "This text will change!") {
+        element.innerHTML = "Ganesh the only one !";
+    } else {
+        element.innerHTML = "This text will change!";
+    }
+   }
+   function changeColor() {
+    let body = document.body;
+    if (body.style.backgroundColor == "black") {
+        body.style.backgroundColor = "white";
+        body.style.color = "black";
+    } else {
+        body.style.backgroundColor = "black";
+        body.style.color = "white";
+    }
+}
+    document.querySelector("nav").style.backgroundColor = "pink";
+</script>
+</body>
+</html>

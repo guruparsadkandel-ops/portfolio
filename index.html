@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Ganesh</title>
+    <style>
+        body
+         {
+            background-color: black;
+            color: white;
+            font-family: Arial;
+            padding: 80px;
+
+        }
+        h1 {
+            color: white;
+        }
+        h2 {
+            color: orange;
+            background-color: red;
+            padding: 40px;
+        }
+        p {
+            color: pink;
+            font-size: 18px;
+        }
+        nav {
+    background-color: orange;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+    font-size: 18px;
+}
+    </style>
+</head>
+<body>
+   <button onclick="showMessage()">Wanna date?</button>
+    <nav>
+       <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Skills</a>
+    <a href="#">Contact</a>
+    </nav>
+    <h1>Hi I am Ganesh 👋</h1>
+    <p>Copenhagen, Denmark 🇩🇰</p>
+
+    <h2>About Me</h2>
+    <p>I am learning web development</p>
+
+    <h2>My Skills</h2>
+    <p>HTML - Learning</p>
+    <p>CSS - Learning</p>
+
+    <h2>My Goals</h2>
+    <p>Get my first freelance job in 6 months</p>
+<script>
+    prompt("Are you virgin?")
+    alert("haha by the way i have girlfriend")
+   function showMessage() {
+    let answer = prompt("Wanna date?");
+    if (answer == "yes") {
+        alert("Wow really? I have girlfriend sorry! 😂");
+    } else {
+        alert("Good answer! Stay focused on coding!");
+    }
+}
+</script>
+</body>
+</html>
