@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ganesh Kandel, developer building KitchenHand</title>
+<meta name="description" content="Computer Science student in Copenhagen and solo founder of KitchenHand, a SaaS for professional kitchens. Open to student developer roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --steel: #E4E8EB;
+    --steel-deep: #CDD3D8;
+    --paper: #FFFFFF;
+    --ink: #1D2328;
+    --muted: #59636C;
+    --marker: #F4C20D;
+    --check: #2F7D4F;
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--steel);
+    color: var(--ink);
+    font: 400 17px/1.55 var(--body);
+  }
+  a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--marker); }
+  a:hover { text-decoration-color: var(--ink); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+  img { display: block; max-width: 100%; height: auto; }
+
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── Top bar ── */
+  .top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 0; font-size: 15px;
+  }
+  .top strong { font: 700 22px/1 var(--display); letter-spacing: .01em; }
+  .top nav { display: flex; gap: 22px; }
+  .top nav a { text-decoration: none; color: var(--muted); }
+  .top nav a:hover { color: var(--ink); }
+
+  /* ── Hero ── */
+  .hero {
+    display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px;
+    align-items: center; padding: 56px 0 88px;
+  }
+  .hero h1 {
+    font: 700 clamp(48px, 7vw, 84px)/.92 var(--display);
+    margin: 0 0 24px; letter-spacing: -.01em;
+  }
+  .hero p { max-width: 34em; margin: 0 0 16px; font-size: 19px; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .btn {
+    display: inline-block; padding: 13px 22px; border-radius: 6px;
+    font-weight: 600; text-decoration: none; border: 2px solid var(--ink);
+  }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: #000; }
+  .btn-plain { background: transparent; }
+  .btn-plain:hover { background: var(--paper); }
+
+  /* The prep ticket: the one bold element */
+  .ticket {
+    background: var(--paper);
+    border-radius: 4px;
+    padding: 30px 30px 26px;
+    box-shadow: 0 1px 0 var(--steel-deep), 0 18px 40px -22px rgba(29,35,40,.45);
+    position: relative;
+    transform: rotate(1.2deg);
+  }
+  .ticket::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 18px;
+    background: radial-gradient(circle at 9px 0, var(--steel) 7px, transparent 7.5px) 0 0 / 18px 18px repeat-x;
+  }
+  .ticket-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 2px dashed var(--steel-deep); padding-bottom: 14px; margin-bottom: 8px;
+  }
+  .ticket-head h2 { font: 700 30px/1 var(--display); margin: 0; }
+  .ticket-head span { color: var(--muted); font-size: 14px; }
+  .ticket ul { list-style: none; margin: 0; padding: 0; }
+  .ticket li {
+    display: grid; grid-template-columns: 26px 1fr; gap: 12px;
+    padding: 11px 0; border-bottom: 1px solid var(--steel);
+    font-size: 16px; line-height: 1.4;
+  }
+  .ticket li:last-child { border-bottom: 0; }
+  .box {
+    width: 22px; height: 22px; border-radius: 4px; border: 2px solid var(--ink);
+    display: grid; place-items: center; margin-top: 1px;
+  }
+  .done .box { background: var(--check); border-color: var(--check); }
+  .done .box svg { width: 14px; height: 14px; }
+  .open { font-weight: 600; }
+  .open .box { border-style: dashed; }
+  .open mark { background: var(--marker); padding: 0 4px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ticket li { animation: tick .45s ease both; }
+    .ticket li:nth-child(1) { animation-delay: .15s; }
+    .ticket li:nth-child(2) { animation-delay: .3s; }
+    .ticket li:nth-child(3) { animation-delay: .45s; }
+    .ticket li:nth-child(4) { animation-delay: .6s; }
+    .ticket li:nth-child(5) { animation-delay: .75s; }
+    .ticket li:nth-child(6) { animation-delay: .95s; }
+    @keyframes tick { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+  }
+
+  /* ── Sections ── */
+  section.block { padding: 72px 0; border-top: 2px solid var(--steel-deep); }
+  .block h2 { font: 700 46px/1 var(--display); margin: 0 0 12px; }
+  .lede { font-size: 19px; max-width: 36em; margin: 0 0 36px; color: var(--ink); }
+
+  /* KitchenHand feature */
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .shots figure { margin: 0; }
+  .shots img {
+    border-radius: 10px; border: 6px solid var(--ink);
+    aspect-ratio: 640 / 665; object-fit: cover; background: var(--ink);
+  }
+  .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .shots figure:nth-child(2) { margin-top: 48px; }
+
+  .facts { margin: 0; padding: 0; list-style: none; }
+  .facts li { padding: 14px 0; border-bottom: 1px solid var(--steel-deep); }
+  .facts li:first-child { padding-top: 0; }
+  .facts b { display: block; font-weight: 600; }
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 26px; padding: 0; list-style: none; }
+  .stack li { background: var(--paper); border-radius: 4px; padding: 4px 10px; font-size: 14px; font-weight: 500; }
+
+  /* Other projects */
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .project { background: var(--paper); border-radius: 4px; padding: 28px; }
+  .project h3 { font: 700 30px/1.05 var(--display); margin: 0 0 6px; }
+  .project .meta { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+  .project p { margin: 0 0 14px; }
+  .project p:last-child { margin-bottom: 0; }
+
+  /* About + skills */
+  .about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; }
+  .about p { margin: 0 0 16px; max-width: 34em; }
+  .skills dl { margin: 0; }
+  .skills dt { font: 700 22px/1.2 var(--display); margin: 0 0 4px; }
+  .skills dd { margin: 0 0 18px; color: var(--muted); }
+
+  /* Contact */
+  .contact { padding: 80px 0 96px; border-top: 2px solid var(--steel-deep); }
+  .contact h2 { font: 700 clamp(40px, 6vw, 64px)/.95 var(--display); margin: 0 0 16px; }
+  .contact p { font-size: 19px; max-width: 32em; margin: 0 0 28px; }
+  .contact .links { display: flex; flex-wrap: wrap; gap: 14px; }
+  footer { padding: 0 0 40px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 860px) {
+    .hero, .feature, .about, .projects { grid-template-columns: 1fr; }
+    .hero { padding: 24px 0 64px; gap: 44px; }
+    .ticket { transform: none; }
+    .shots figure:nth-child(2) { margin-top: 0; }
+    section.block { padding: 56px 0; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .top nav { display: none; }
+    .ticket { padding: 26px 20px 20px; }
+    .project { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <strong>Ganesh Kandel</strong>
+    <nav aria-label="Sections">
+      <a href="#kitchenhand">KitchenHand</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>I build software for kitchens, from inside one.</h1>
+        <p>I'm Ganesh, a Computer Science student in Copenhagen. I work shifts at a Vietnamese restaurant, and I'm the solo founder and developer of KitchenHand, the app our kitchen now runs on.</p>
+        <p>I'm looking for a student developer role where I can ship product with a team.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://kitchen-saas-six.vercel.app">Open KitchenHand</a>
+          <a class="btn btn-plain" href="https://github.com/guruparsadkandel-ops">View GitHub</a>
+        </div>
+      </div>
+
+      <aside class="ticket" aria-label="What I have shipped">
+        <div class="ticket-head">
+          <h2>Shipped so far</h2>
+          <span>5 of 6 done</span>
+        </div>
+        <ul>
+          <li class="done"><span class="box" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Multi-tenant SaaS running in production</span></li>
+          <li class="done"><span class="box" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Stripe subscriptions on nine Cloud Functions</span></li>
+          <li class="done"><span class="box" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>A working restaurant migrated in as tenant #1</span></li>
+          <li class="done"><span class="box" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Production incident recovered, backups in place</span></li>
+          <li class="done"><span class="box" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Real-time chat and WebRTC calls in two apps</span></li>
+          <li class="open"><span class="box" aria-hidden="true"></span><span><mark>Join a dev team in Copenhagen</mark></span></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="block" id="kitchenhand">
+      <h2>KitchenHand</h2>
+      <p class="lede">The head chef's app for running a kitchen in Denmark. I designed, built and run it alone, with a working restaurant as its first customer.</p>
+
+      <div class="feature">
+        <div class="shots">
+          <figure>
+            <img src="img/kitchenhand-dashboard.webp" width="640" height="665" alt="KitchenHand home screen showing Danish and Vietnamese clocks, the weather, today's prep count and items that need ordering">
+            <figcaption>Home: today's prep, temperatures and orders at a glance</figcaption>
+          </figure>
+          <figure>
+            <img src="img/kitchenhand-prep-list.webp" width="640" height="665" alt="KitchenHand prep list with 51 tasks grouped by station, each with a checkbox">
+            <figcaption>The daily prep list, grouped by station</figcaption>
+          </figure>
+        </div>
+
+        <div>
+          <ul class="facts">
+            <li><b>Built for how kitchens work</b>Checklists, supplier orders that write the email, recipes with EU allergen tags, egenkontrol food-safety records, staff training, team chat and a kitchen feed.</li>
+            <li><b>Billing and back end</b>Stripe subscriptions on nine Cloud Functions in europe-west1, with secrets in Google Cloud Secret Manager and role-based access for owners, head chefs and staff.</li>
+            <li><b>Real customer, real data</b>I wrote the migration scripts that moved a live restaurant's checklists, orders, recipes and staff accounts from its old app.</li>
+            <li><b>When it broke</b>A tenant's core record was deleted in production. I restored the operational data, then set up daily and weekly backups with point-in-time recovery.</li>
+          </ul>
+          <ul class="stack" aria-label="KitchenHand stack">
+            <li>React</li><li>Vite</li><li>Firebase</li><li>Cloud Functions</li><li>Stripe</li><li>Cloudinary</li><li>Anthropic API</li><li>Vercel</li>
+          </ul>
+          <a class="btn btn-primary" href="https://kitchen-saas-six.vercel.app">Open KitchenHand</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="projects">
+      <h2>Before KitchenHand</h2>
+      <p class="lede">Two apps that taught me real-time data, calls and what people actually use every day.</p>
+      <div class="projects">
+        <article class="project">
+          <h3>Cholon Staff App</h3>
+          <p class="meta">React, Firebase, PWA</p>
+          <p>The staff app for Cholon, the restaurant where I work. The team used it daily for group chat, direct messages with audio calls and voice notes, checklists, orders, recipes and food-safety records, in English, Danish and Nepali.</p>
+          <p>It became the prototype for KitchenHand, and its data now lives there.</p>
+        </article>
+        <article class="project">
+          <h3>Hello Babe</h3>
+          <p class="meta">React, Firebase, Agora RTC</p>
+          <p>My first React app: a private messaging PWA for two people in different countries, with typing indicators, read receipts, voice messages and WebRTC calls through Agora.</p>
+          <p><a href="https://github.com/guruparsadkandel-ops/hello-babe">Read the code and what I'd change</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="about">
+      <div class="about">
+        <div>
+          <h2>About</h2>
+          <p>I moved from Nepal to Copenhagen to study Computer Science at Niels Brock, with the degree awarded by De Montfort University. I graduate in 2027.</p>
+          <p>I learn by building. Most of what I know came from shipping something, watching people use it during a busy service, and fixing what got in their way.</p>
+          <p>At university I'm the Scrum Master for a four-person team building a rental-scam checker in React, ASP.NET Core and SQL Server, with the backlog in Jira.</p>
+        </div>
+        <div class="skills">
+          <dl>
+            <dt>Front end</dt>
+            <dd>JavaScript, React, Vite, progressive web apps</dd>
+            <dt>Back end and cloud</dt>
+            <dd>Firebase (Firestore, Auth, Cloud Functions, Cloud Messaging), Node.js, Express, Deno</dd>
+            <dt>Integrations</dt>
+            <dd>Stripe, Agora RTC, Cloudinary, Anthropic API</dd>
+            <dt>Also</dt>
+            <dd>C#, ASP.NET Core, SQL Server, Git, Jira, Scrum</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Hiring a student developer?</h2>
+      <p>I'm open to part-time studiejob and internship roles in Copenhagen. Email is the fastest way to reach me.</p>
+      <div class="links">
+        <a class="btn btn-primary" href="mailto:guruparsadkandel@gmail.com">Email me</a>
+        <a class="btn btn-plain" href="https://github.com/guruparsadkandel-ops">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>Ganesh (Guru Prasad Kandel), Copenhagen</footer>
+</div>
+</body>
+</html>
